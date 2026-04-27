@@ -3,6 +3,7 @@ package com.liftago.driverkmp.navigationsdkrepro
 import android.Manifest
 import android.content.pm.PackageManager
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
@@ -69,7 +70,7 @@ class MainActivity : ComponentActivity() {
             }
 
             override fun onError(errorCode: Int) {
-                // Navigator initialization failed; errorCode maps to NavigationApi error constants
+                Toast.makeText(this@MainActivity, "Navigator initialization failed: $errorCode", Toast.LENGTH_SHORT).show()
             }
         })
     }
@@ -82,6 +83,8 @@ class MainActivity : ComponentActivity() {
         nav.setDestination(waypoint).setOnResultListener { code ->
             if (code == Navigator.RouteStatus.OK) {
                 nav.startGuidance()
+            } else {
+                Toast.makeText(this, "Failed to set destination: $code", Toast.LENGTH_SHORT).show()
             }
         }
     }
